@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="flight1" class="com.tcs.flight.Flight">
+        <constructor-arg value="F101"/>
+        <constructor-arg value="Airline1"/>
+        <constructor-arg value="New York"/>
+        <constructor-arg value="Los Angeles"/>
+        <constructor-arg value="2025-12-25 10:00"/>
+        <constructor-arg value="500"/>
+    </bean>
+
+    <bean id="flight2" class="com.tcs.flight.Flight">
+        <constructor-arg value="F102"/>
+        <constructor-arg value="Airline2"/>
+        <constructor-arg value="New York"/>
+        <constructor-arg value="Chicago"/>
+        <constructor-arg value="2025-12-25 12:00"/>
+        <constructor-arg value="400"/>
+    </bean>
+    <bean id="flightService" class="com.tcs.flightService.FlightServiceImpl">
+        <constructor-arg>
+        <list>
+        <ref bean="flight1"></ref>
+        <ref bean="flight2"></ref>
+        </list>
+        </constructor-arg>
+    </bean>
+    <bean id="passenger" class="com.tcs.passenger.Passenger">
+    <property name="name" value="thiru" />
+    <property name="email" value="thiru@gmail.com" />
+    <property name="phoneNumber" value="1234567890" />
+    </bean>
+  
+    <bean id="creditCardPaymentService" class="com.tcs.payment.CreditCardPaymentService"/>
+    <bean id="upiPaymentService" class="com.tcs.payment.UpiPaymentService"/>
+
+    <bean id="bookingService" class="com.tcs.bookingService.BookingServiceImpl"/>
+    
+
+</beans>
